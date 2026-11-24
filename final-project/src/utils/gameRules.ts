@@ -9,9 +9,11 @@ export const normalizeWordInput = (word: string): string =>
 
 export const normalizeWordForComparison = (word: string): string =>
   normalizeWordInput(word)
+    .replace(/ñ/g, '\uE000')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zñ]/g, '')
+    .replace(/[^a-z\uE000]/g, '')
+    .replace(/\uE000/g, 'ñ')
 
 export const isRepeatedWord = (word: string, words: string[]): boolean => {
   const normalizedWord = normalizeWordForComparison(word)
@@ -32,6 +34,11 @@ export const doesWordChain = (word: string, previousWord: string): boolean => {
   const wordFirstLetter = Array.from(normalizedWord).at(0)
 
   return previousLastLetter === wordFirstLetter
+}
+
+export const getExpectedStartingLetter = (previousWord: string): string => {
+  const normalizedPreviousWord = normalizeWordForComparison(previousWord)
+  return Array.from(normalizedPreviousWord).at(-1) ?? ''
 }
 
 export const getLocalWordError = (
