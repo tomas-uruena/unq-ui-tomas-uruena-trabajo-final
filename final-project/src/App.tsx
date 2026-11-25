@@ -10,8 +10,10 @@ import './App.css'
 function App() {
   return (
     <BrowserRouter>
-      <Header />
-      <GameRoutes />
+      <div className="app-shell">
+        <Header />
+        <GameRoutes />
+      </div>
     </BrowserRouter>
   )
 }

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { GameState } from '../types/game'
 import { getExpectedStartingLetter } from '../utils/gameRules'
+import Button from '../components/ui/Button'
+import TextInput from '../components/ui/TextInput'
 
 interface GamePageProps {
   game: GameState
@@ -57,34 +59,30 @@ export default function GamePage({
           ))}
         </ol>
         <form onSubmit={handleSubmit}>
-          <label htmlFor="next-word">
-            Siguiente palabra (empieza con {expectedStartingLetter})
-          </label>
-          <div>
-            <input
-              id="next-word"
-              ref={inputRef}
-              aria-label={`Palabra que empieza con ${expectedStartingLetter}`}
-              value={`${expectedStartingLetter}${wordSuffix}`}
-              autoFocus
-              onChange={(event) => {
-                const enteredWord = event.target.value
-                const nextSuffix = enteredWord.startsWith(expectedStartingLetter)
-                  ? enteredWord.slice(expectedStartingLetter.length)
-                  : enteredWord
-                setWordSuffix(nextSuffix)
-                onClearError()
-              }}
-              disabled={game.isValidating || game.remainingSeconds === 0}
-              autoComplete="off"
-            />
-          </div>
-          <button
+          <TextInput
+            id="next-word"
+            inputRef={inputRef}
+            label={`Siguiente palabra (empieza con ${expectedStartingLetter})`}
+            value={`${expectedStartingLetter}${wordSuffix}`}
+            autoFocus
+            onChange={(event) => {
+              const enteredWord = event.target.value
+              const nextSuffix = enteredWord.startsWith(expectedStartingLetter)
+                ? enteredWord.slice(expectedStartingLetter.length)
+                : enteredWord
+              setWordSuffix(nextSuffix)
+              onClearError()
+            }}
+            disabled={game.isValidating || game.remainingSeconds === 0}
+            autoComplete="off"
+          />
+          <Button
+            className="button--primary"
             type="submit"
             disabled={game.isValidating || game.remainingSeconds === 0}
           >
             {game.isValidating ? 'Validando...' : 'Enviar'}
-          </button>
+          </Button>
           {game.isValidating && (
             <p role="status" aria-live="polite">
               Consultando el diccionario...

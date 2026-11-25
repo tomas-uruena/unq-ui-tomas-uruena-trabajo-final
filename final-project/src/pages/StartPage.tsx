@@ -1,5 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useLocation } from 'react-router-dom'
+import Button from '../components/ui/Button'
+import TextInput from '../components/ui/TextInput'
+import GamePanel from '../components/game/GamePanel'
 
 interface StartPageProps {
   error: string | null
@@ -27,31 +30,69 @@ export default function StartPage({
   }
 
   return (
-    <main>
-      <h1>Con qué palabra empezamos?</h1>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="starting-word">Palabra inicial</label>
-        <input
-          id="starting-word"
-          value={word}
-          onChange={(event) => {
-            setWord(event.target.value)
-            onClearError()
-          }}
-          disabled={isValidating}
-          autoComplete="off"
-        />
-        <button type="submit" disabled={isValidating}>
-          {isValidating ? 'Validando...' : 'Empezar'}
-        </button>
-      </form>
-      {isValidating && (
-        <p role="status" aria-live="polite">
-          Consultando el diccionario...
-        </p>
-      )}
-      {error && <p role="alert">{error}</p>}
-      <p>Tenés 15 segundos por palabra. El reloj comienza con la primera palabra válida.</p>
+    <main className="app-main">
+      <GamePanel aria-labelledby="start-title">
+        <div className="start-panel__header">
+          <h1 className="start-panel__title" id="start-title">
+            ¿Con qué palabra empezamos?
+          </h1>
+          <div
+            className="start-panel__timer"
+            aria-label="Tiempo por palabra: 15 segundos"
+          >
+            <span className="start-panel__timer-label">TIEMPO</span>
+            <span className="start-panel__timer-value">00:15</span>
+          </div>
+        </div>
+
+        <hr className="start-panel__divider" />
+
+        <form className="start-form" onSubmit={handleSubmit}>
+          <div className="start-form__row">
+            <TextInput
+              id="starting-word"
+              label="Escribe tu primera palabra"
+              labelHidden
+              className="start-form__input"
+              value={word}
+              onChange={(event) => {
+                setWord(event.target.value)
+                onClearError()
+              }}
+              disabled={isValidating}
+              autoComplete="off"
+              autoCapitalize="none"
+              placeholder="Escribe tu primera palabra…"
+            />
+            <Button
+              className="button--primary start-form__submit"
+              type="submit"
+              disabled={isValidating}
+            >
+              {isValidating ? 'Validando…' : 'Empezar'}
+              {!isValidating && <span aria-hidden="true">→</span>}
+            </Button>
+          </div>
+
+          <p className="start-form__help start-form__help--desktop">
+            15 segundos por palabra · El reloj empieza cuando la envías.
+          </p>
+          <p className="start-form__help start-form__help--mobile">
+            15 segundos por palabra. El reloj empieza al enviar la primera.
+          </p>
+
+          {isValidating && (
+            <p className="start-form__message" role="status" aria-live="polite">
+              Consultando el diccionario…
+            </p>
+          )}
+          {error && (
+            <p className="start-form__message" role="alert">
+              {error}
+            </p>
+          )}
+        </form>
+      </GamePanel>
     </main>
   )
 }
