@@ -3,6 +3,8 @@ import { useLocation } from 'react-router-dom'
 import Button from '../components/ui/Button'
 import TextInput from '../components/ui/TextInput'
 import GamePanel from '../components/game/GamePanel'
+import GameStat from '../components/game/GameStat'
+import './StartPage.css'
 
 interface StartPageProps {
   error: string | null
@@ -36,13 +38,13 @@ export default function StartPage({
           <h1 className="start-panel__title" id="start-title">
             ¿Con qué palabra empezamos?
           </h1>
-          <div
+          <GameStat
             className="start-panel__timer"
+            label="TIEMPO"
+            value="00:15"
+            tone="accent"
             aria-label="Tiempo por palabra: 15 segundos"
-          >
-            <span className="start-panel__timer-label">TIEMPO</span>
-            <span className="start-panel__timer-value">00:15</span>
-          </div>
+          />
         </div>
 
         <hr className="start-panel__divider" />

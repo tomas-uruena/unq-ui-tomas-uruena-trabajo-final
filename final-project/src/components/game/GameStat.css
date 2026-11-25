@@ -1,0 +1,31 @@
+.game-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.game-stat__label {
+  color: #adbeda;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+}
+
+.game-stat__value {
+  font-family: "Space Grotesk Variable", "Segoe UI", sans-serif;
+  color: #f7f9ff;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-stat__value--accent {
+  color: #ffda45;
+}
+
+@media (max-width: 360px) {
+  .game-stat__value {
+    font-size: 22px;
+  }
+}

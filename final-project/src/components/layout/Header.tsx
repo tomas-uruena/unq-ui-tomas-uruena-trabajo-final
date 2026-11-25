@@ -1,6 +1,11 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useMatch } from 'react-router-dom'
+import './Header.css'
 
 export default function Header() {
+  const isStartRoute = Boolean(useMatch('/'))
+  const isGameRoute = Boolean(useMatch('/game'))
+  const isPlayActive = isStartRoute || isGameRoute
+
   return (
     <header className="app-header">
       <NavLink className="brand" to="/" aria-label="Palabra a palabra, inicio">
@@ -9,9 +14,7 @@ export default function Header() {
       </NavLink>
       <nav className="header-nav" aria-label="Navegación principal">
         <NavLink
-          className={({ isActive }) =>
-            `nav-link nav-link--play${isActive ? ' is-active' : ''}`
-          }
+          className={`nav-link nav-link--play${isPlayActive ? ' is-active' : ''}`}
           to="/"
           end
         >

@@ -1,0 +1,8 @@
+.text-input {
+  display: block;
+}
+
+.text-input__label {
+  display: block;
+  margin-bottom: 8px;
+}

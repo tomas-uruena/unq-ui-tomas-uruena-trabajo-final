@@ -1,0 +1,27 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button--primary {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  color: #070f38;
+  background: #ffda45;
+  font-weight: 600;
+}
+
+.button:focus-visible {
+  outline: 2px solid #f7f9ff;
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: wait;
+}

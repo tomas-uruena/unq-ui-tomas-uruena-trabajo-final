@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react'
+import './GamePanel.css'
 
 interface GamePanelProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode
