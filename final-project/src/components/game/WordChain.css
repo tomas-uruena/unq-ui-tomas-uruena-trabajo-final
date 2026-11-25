@@ -1,0 +1,152 @@
+.word-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #283c68 transparent;
+}
+
+.word-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 10px 18px;
+  border: 1px solid rgb(40 60 104 / 45%);
+  border-radius: 12px;
+  background: rgb(9 18 52 / 55%);
+}
+
+.word-row--current {
+  border-color: #3c5ca8;
+  background: #172b63;
+}
+
+.word-row__index {
+  min-width: 20px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: #8fa4ce;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.word-row__tiles {
+  flex: 1;
+  min-width: 0;
+  max-width: 472px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.letter-tile {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #355196;
+  border-radius: 8px;
+  color: #f7f9ff;
+  background: #233b76;
+  font-family: "Space Grotesk Variable", "Segoe UI", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.letter-tile--end {
+  border-color: #ffda45;
+  color: #070f38;
+  background: #ffda45;
+}
+
+.letter-tile--empty {
+  border-color: rgb(35 59 118 / 45%);
+  background: rgb(11 22 60 / 60%);
+}
+
+.word-row__points {
+  height: 40px;
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.word-row__points-value {
+  font-family: "Space Grotesk Variable", "Segoe UI", sans-serif;
+  color: #f7f9ff;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.word-row--current .word-row__points-value {
+  color: #ffda45;
+}
+
+.word-row__points-unit {
+  color: #94a9d1;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .word-chain {
+    max-height: 264px;
+    gap: 10px;
+  }
+
+  .word-row {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .word-row__index {
+    min-width: 16px;
+    height: 30px;
+  }
+
+  .word-row__tiles {
+    max-width: 205px;
+    gap: 5px;
+  }
+
+  .letter-tile {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .letter-tile--desktop-only {
+    display: none;
+  }
+
+  .word-row__points {
+    height: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .letter-tile {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  .word-row__index,
+  .word-row__points {
+    height: 26px;
+  }
+}
