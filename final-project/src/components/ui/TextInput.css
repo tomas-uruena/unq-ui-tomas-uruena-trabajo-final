@@ -1,8 +1,76 @@
 .text-input {
-  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
 }
 
 .text-input__label {
   display: block;
   margin-bottom: 8px;
+}
+
+.text-input__field {
+  width: 100%;
+  min-width: 0;
+  height: 64px;
+  padding: 4px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  border-bottom: 2px solid #f6f8ff;
+  cursor: text;
+}
+
+.text-input__field:focus-within {
+  border-bottom-color: #ffda45;
+}
+
+.text-input__prefix {
+  flex: 0 0 auto;
+  color: #ffda45;
+  font-family: "Space Grotesk Variable", "Segoe UI", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.text-input__control {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  color: #f7f9ff;
+  background: transparent;
+  caret-color: #f6f8ff;
+  font-family: "Space Grotesk Variable", "Segoe UI", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.text-input__control::placeholder {
+  color: #94a9d1;
+  font-family: "Inter Variable", Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: none;
+}
+
+@media (max-width: 600px) {
+  .text-input__field {
+    height: 54px;
+  }
+
+  .text-input__prefix,
+  .text-input__control {
+    font-size: 26px;
+  }
+
+  .text-input__control::placeholder {
+    font-size: 15px;
+  }
 }

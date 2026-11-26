@@ -32,49 +32,6 @@
   gap: 24px;
 }
 
-.game-form__input-box {
-  flex: 1;
-  min-width: 0;
-  height: 64px;
-  padding: 4px 0 10px;
-  display: flex;
-  align-items: center;
-  gap: 1px;
-  border-bottom: 2px solid #f6f8ff;
-  cursor: text;
-}
-
-.game-form__input-box:focus-within {
-  border-bottom-color: #ffda45;
-}
-
-.game-form__prefix {
-  flex: 0 0 auto;
-  color: #ffda45;
-  font-family: "Space Grotesk Variable", "Segoe UI", sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1;
-  user-select: none;
-}
-
-.game-form__input {
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  outline: 0;
-  color: #f7f9ff;
-  background: transparent;
-  caret-color: #f6f8ff;
-  font-family: "Space Grotesk Variable", "Segoe UI", sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
 .game-form__submit {
   min-width: 140px;
   padding: 0 24px;
@@ -115,15 +72,6 @@
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
-  }
-
-  .game-form__input-box {
-    height: 54px;
-  }
-
-  .game-form__prefix,
-  .game-form__input {
-    font-size: 26px;
   }
 
   .button--primary.game-form__submit {

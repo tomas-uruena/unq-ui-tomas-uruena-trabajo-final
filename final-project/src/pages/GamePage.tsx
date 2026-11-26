@@ -87,30 +87,22 @@ export default function GamePage({
 
         <form className="game-form" onSubmit={handleSubmit}>
           <div className="game-form__row">
-            <div
-              className="game-form__input-box"
-              onClick={() => inputRef.current?.focus()}
-            >
-              <span className="game-form__prefix" aria-hidden="true">
-                {displayStartingLetter}
-              </span>
-              <TextInput
-                id="next-word"
-                inputRef={inputRef}
-                label={`Siguiente palabra (empieza con ${displayStartingLetter})`}
-                labelHidden
-                className="game-form__input"
-                value={wordSuffix}
-                autoFocus
-                onChange={(event) => {
-                  setWordSuffix(event.target.value)
-                  onClearError()
-                }}
-                disabled={game.isValidating || game.remainingSeconds === 0}
-                autoComplete="off"
-                autoCapitalize="none"
-              />
-            </div>
+            <TextInput
+              id="next-word"
+              inputRef={inputRef}
+              label={`Siguiente palabra (empieza con ${displayStartingLetter})`}
+              labelHidden
+              prefix={displayStartingLetter}
+              value={wordSuffix}
+              autoFocus
+              onChange={(event) => {
+                setWordSuffix(event.target.value)
+                onClearError()
+              }}
+              disabled={game.isValidating || game.remainingSeconds === 0}
+              autoComplete="off"
+              autoCapitalize="none"
+            />
             <Button
               className="button--primary game-form__submit"
               type="submit"
