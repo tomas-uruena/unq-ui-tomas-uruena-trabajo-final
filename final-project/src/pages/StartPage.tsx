@@ -83,11 +83,6 @@ export default function StartPage({
             15 segundos por palabra. El reloj empieza al enviar la primera.
           </p>
 
-          {isValidating && (
-            <p className="start-form__message" role="status" aria-live="polite">
-              Consultando el diccionario…
-            </p>
-          )}
           {error && (
             <p className="start-form__message" role="alert">
               {error}

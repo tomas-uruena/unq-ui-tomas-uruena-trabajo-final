@@ -12,7 +12,9 @@ export interface GameState {
   status: GameStatus
   words: string[]
   score: number
+  bestScore: number
   remainingSeconds: number
+  elapsedSeconds: number
   error: string | null
   isValidating: boolean
 }

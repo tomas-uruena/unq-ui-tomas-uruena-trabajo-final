@@ -4,13 +4,14 @@ import './Header.css'
 export default function Header() {
   const isStartRoute = Boolean(useMatch('/'))
   const isGameRoute = Boolean(useMatch('/game'))
-  const isPlayActive = isStartRoute || isGameRoute
+  const isGameOverRoute = Boolean(useMatch('/game-over'))
+  const isPlayActive = isStartRoute || isGameRoute || isGameOverRoute
 
   return (
     <header className="app-header">
-      <NavLink className="brand" to="/" aria-label="Palabra a palabra, inicio">
+      <NavLink className="brand" to="/" aria-label="Proyecto, inicio">
         <span className="brand-mark" aria-hidden="true">p</span>
-        <span>palabra a palabra</span>
+        <span>proyecto</span>
       </NavLink>
       <nav className="header-nav" aria-label="Navegación principal">
         <NavLink

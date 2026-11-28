@@ -5,12 +5,14 @@ interface GameStatProps extends HTMLAttributes<HTMLDivElement> {
   label: string
   value: string | number
   tone?: 'default' | 'accent'
+  reverse?: boolean
 }
 
 export default function GameStat({
   label,
   value,
   tone = 'default',
+  reverse = false,
   className = '',
   ...props
 }: GameStatProps) {
@@ -21,8 +23,17 @@ export default function GameStat({
 
   return (
     <div className={`game-stat ${className}`.trim()} {...props}>
-      <span className="game-stat__label">{label}</span>
-      <span className={valueClassName}>{value}</span>
+      {reverse ? (
+        <>
+          <span className={valueClassName}>{value}</span>
+          <span className="game-stat__label">{label}</span>
+        </>
+      ) : (
+        <>
+          <span className="game-stat__label">{label}</span>
+          <span className={valueClassName}>{value}</span>
+        </>
+      )}
     </div>
   )
 }

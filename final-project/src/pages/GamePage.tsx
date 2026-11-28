@@ -118,11 +118,6 @@ export default function GamePage({
             repitas palabras.
           </p>
 
-          {game.isValidating && (
-            <p className="game-form__message" role="status" aria-live="polite">
-              Consultando el diccionario…
-            </p>
-          )}
           {game.error && (
             <p
               className="game-form__message game-form__message--error"

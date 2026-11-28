@@ -5,6 +5,7 @@ import {
   getLocalWordError,
   normalizeWordInput,
 } from '../utils/gameRules'
+import { getBestScore, saveBestScore } from '../utils/scoreStorage'
 import { validateWord } from '../services/wordApi'
 
 const TURN_DURATION_SECONDS = 15
@@ -14,7 +15,9 @@ const createInitialState = (): GameState => ({
   status: 'idle',
   words: [],
   score: 0,
+  bestScore: getBestScore(),
   remainingSeconds: TURN_DURATION_SECONDS,
+  elapsedSeconds: 0,
   error: null,
   isValidating: false,
 })
@@ -29,6 +32,7 @@ export default function useGame() {
   const [game, setGame] = useState<GameState>(createInitialState)
   const gameRef = useRef(game)
   const deadlineRef = useRef<number | null>(null)
+  const startedAtRef = useRef<number | null>(null)
   const isSubmittingRef = useRef(false)
   const sessionIdRef = useRef(0)
 
@@ -38,9 +42,39 @@ export default function useGame() {
     setGame(nextGame)
   }, [])
 
+  const finishGame = useCallback(
+    (words?: string[], score?: number) => {
+      deadlineRef.current = null
+      const elapsedSeconds =
+        startedAtRef.current === null
+          ? 0
+          : Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000))
+      startedAtRef.current = null
+
+      updateGame((current) => {
+        const finalWords = words ?? current.words
+        const finalScore = score ?? current.score
+        const bestScore = saveBestScore(finalScore)
+
+        return {
+          ...current,
+          status: 'finished',
+          words: finalWords,
+          score: finalScore,
+          bestScore,
+          remainingSeconds: 0,
+          elapsedSeconds,
+          error: null,
+        }
+      })
+    },
+    [updateGame],
+  )
+
   const resetGame = useCallback(() => {
     sessionIdRef.current += 1
     deadlineRef.current = null
+    startedAtRef.current = null
     isSubmittingRef.current = false
     updateGame(() => createInitialState())
   }, [updateGame])
@@ -52,30 +86,21 @@ export default function useGame() {
   }, [updateGame])
 
   const submitWord = useCallback(async (input: string): Promise<boolean> => {
-    const submittedAt = Date.now()
     const currentGame = gameRef.current
     if (isSubmittingRef.current || currentGame.status === 'finished') {
       return false
     }
 
-    let submissionDeadline: number | null = null
     if (currentGame.status === 'playing') {
       const deadline = deadlineRef.current
       if (
         deadline === null ||
-        submittedAt >= deadline ||
+        Date.now() >= deadline ||
         currentGame.remainingSeconds === 0
       ) {
-        deadlineRef.current = null
-        updateGame((current) => ({
-          ...current,
-          status: 'finished',
-          remainingSeconds: 0,
-        }))
+        finishGame()
         return false
       }
-
-      submissionDeadline = deadline
     }
 
     const word = normalizeWordInput(input)
@@ -90,8 +115,14 @@ export default function useGame() {
     isSubmittingRef.current = true
     updateGame((current) => ({ ...current, error: null, isValidating: true }))
 
-    const hasTimeExpiredDuringValidation = (): boolean =>
-      submissionDeadline !== null && Date.now() >= submissionDeadline
+    const hasTimeExpiredDuringValidation = (): boolean => {
+      if (gameRef.current.status !== 'playing') {
+        return false
+      }
+
+      const deadline = deadlineRef.current
+      return deadline === null || Date.now() >= deadline
+    }
 
     try {
       const response = await validateWord(word)
@@ -105,12 +136,7 @@ export default function useGame() {
 
       if (!response.exists) {
         if (hasTimeExpiredDuringValidation()) {
-          deadlineRef.current = null
-          updateGame((current) => ({
-            ...current,
-            status: 'finished',
-            remainingSeconds: 0,
-          }))
+          finishGame()
           return false
         }
 
@@ -125,18 +151,13 @@ export default function useGame() {
       const score = calculateScore(words)
 
       if (hasTimeExpiredDuringValidation()) {
-        deadlineRef.current = null
-        updateGame((current) => ({
-          ...current,
-          status: 'finished',
-          words,
-          score,
-          remainingSeconds: 0,
-          error: null,
-        }))
+        finishGame(words, score)
         return true
       }
 
+      if (startedAtRef.current === null) {
+        startedAtRef.current = Date.now()
+      }
       deadlineRef.current = Date.now() + TURN_DURATION_SECONDS * 1000
       updateGame((current) => ({
         ...current,
@@ -156,12 +177,7 @@ export default function useGame() {
       }
 
       if (hasTimeExpiredDuringValidation()) {
-        deadlineRef.current = null
-        updateGame((current) => ({
-          ...current,
-          status: 'finished',
-          remainingSeconds: 0,
-        }))
+        finishGame()
         return false
       }
 
@@ -180,7 +196,7 @@ export default function useGame() {
         updateGame((current) => ({ ...current, isValidating: false }))
       }
     }
-  }, [updateGame])
+  }, [finishGame, updateGame])
 
   useEffect(() => {
     if (game.status !== 'playing') {
@@ -195,20 +211,17 @@ export default function useGame() {
 
       const secondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
       if (secondsLeft === 0) {
+        deadlineRef.current = null
         if (isSubmittingRef.current) {
           updateGame((current) =>
             current.remainingSeconds === 0
               ? current
               : { ...current, remainingSeconds: 0 },
           )
-        } else {
-          deadlineRef.current = null
-          updateGame((current) => ({
-            ...current,
-            status: 'finished',
-            remainingSeconds: 0,
-          }))
+          return
         }
+
+        finishGame()
         return
       }
 
@@ -220,7 +233,7 @@ export default function useGame() {
     }, TIMER_UPDATE_INTERVAL_MS)
 
     return () => window.clearInterval(intervalId)
-  }, [game.status, updateGame])
+  }, [finishGame, game.status, updateGame])
 
   return {
     game,

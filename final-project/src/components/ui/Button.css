@@ -17,6 +17,16 @@
   font-weight: 600;
 }
 
+.button--secondary {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #304777;
+  border-radius: 10px;
+  color: #f7f9ff;
+  background: #213868;
+  font-weight: 600;
+}
+
 .button:focus-visible {
   outline: 2px solid #f7f9ff;
   outline-offset: 3px;

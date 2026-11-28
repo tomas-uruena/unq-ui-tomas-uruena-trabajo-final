@@ -1,0 +1,217 @@
+.game-over {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.game-over__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.game-over__title {
+  font-family: "Special Gothic Expanded One", "Space Grotesk Variable", "Segoe UI", sans-serif;
+  color: #f7f9ff;
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.game-over__subtitle {
+  color: #adbede;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.game-over-panel {
+  width: min(800px, 100%);
+  align-items: center;
+  padding: 30px 32px;
+}
+
+.game-over__score {
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+
+.game-over__score .game-stat__value {
+  font-size: 108px;
+  line-height: 1.05;
+}
+
+.game-over__score .game-stat__label {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.game-over__summary {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 20px;
+  padding: 20px 12px;
+  border-radius: 12px;
+  background: #152958;
+}
+
+.game-over__summary-stat {
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.game-over__summary-stat .game-stat__value {
+  line-height: 1.26;
+}
+
+.game-over__summary-stat .game-stat__label {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.game-over__chain-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-over__chain-label {
+  margin: 0;
+  color: #adbede;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.game-over__chain {
+  width: 100%;
+  max-height: 120px;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: #283c68 transparent;
+}
+
+.game-over__chain-word {
+  color: #f7f9ff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.game-over__chain-arrow {
+  color: #718abd;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.game-over__actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+}
+
+.game-over__action {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 24px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .game-over {
+    gap: 20px;
+  }
+
+  .game-over__header {
+    gap: 8px;
+  }
+
+  .game-over__title {
+    font-size: 36px;
+  }
+
+  .game-over__subtitle {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .game-over-panel {
+    gap: 16px;
+    padding: 20px 18px;
+  }
+
+  .game-over__score .game-stat__value {
+    font-size: 72px;
+  }
+
+  .game-over__summary {
+    min-height: 86px;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .game-over__summary-stat .game-stat__value {
+    font-size: 23px;
+  }
+
+  .game-over__summary-stat .game-stat__label {
+    font-size: 11px;
+  }
+
+  .game-over__chain {
+    max-height: 110px;
+    gap: 6px;
+  }
+
+  .game-over__chain-word,
+  .game-over__chain-arrow {
+    font-size: 11px;
+  }
+
+  .game-over__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .game-over__action {
+    min-height: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 360px) {
+  .game-over__title {
+    font-size: 30px;
+  }
+
+  .game-over__summary-stat .game-stat__value {
+    font-size: 20px;
+  }
+
+  .game-over__summary-stat .game-stat__label {
+    font-size: 10px;
+  }
+}
