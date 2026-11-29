@@ -5,6 +5,7 @@ import RankingPage from './pages/RankingPage'
 import StartPage from './pages/StartPage'
 import Header from './components/layout/Header'
 import useGame from './hooks/useGame'
+import { sanitizeWordInput } from './utils/gameRules'
 import './App.css'
 
 function App() {
@@ -28,7 +29,13 @@ function GameRoutes() {
   }
 
   const startGame = async (word: string) => {
-    const accepted = await submitWord(word)
+    const startingWord = sanitizeWordInput(word)
+    if (!startingWord) {
+      return
+    }
+
+    resetGame()
+    const accepted = await submitWord(startingWord)
     if (accepted) {
       navigate('/game')
     }

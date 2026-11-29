@@ -6,6 +6,7 @@ import TextInput from '../components/ui/TextInput'
 import GamePanel from '../components/game/GamePanel'
 import GameStat from '../components/game/GameStat'
 import WordChain from '../components/game/WordChain'
+import { sanitizeWordInput } from '../utils/gameRules'
 import './GamePage.css'
 
 interface GamePageProps {
@@ -96,7 +97,7 @@ export default function GamePage({
               value={wordSuffix}
               autoFocus
               onChange={(event) => {
-                setWordSuffix(event.target.value)
+                setWordSuffix(sanitizeWordInput(event.target.value))
                 onClearError()
               }}
               disabled={game.isValidating || game.remainingSeconds === 0}

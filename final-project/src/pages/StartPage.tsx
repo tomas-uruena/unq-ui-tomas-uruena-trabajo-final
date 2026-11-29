@@ -4,6 +4,7 @@ import Button from '../components/ui/Button'
 import TextInput from '../components/ui/TextInput'
 import GamePanel from '../components/game/GamePanel'
 import GameStat from '../components/game/GameStat'
+import { sanitizeWordInput } from '../utils/gameRules'
 import './StartPage.css'
 
 interface StartPageProps {
@@ -20,6 +21,7 @@ export default function StartPage({
   onClearError,
 }: StartPageProps) {
   const [word, setWord] = useState('')
+  const [emptyError, setEmptyError] = useState(false)
   const location = useLocation()
 
   useEffect(() => {
@@ -28,8 +30,16 @@ export default function StartPage({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (!word) {
+      setEmptyError(true)
+      onClearError()
+      return
+    }
+
+    setEmptyError(false)
     void onStart(word)
   }
+  const message = emptyError ? 'Ingresá una palabra.' : error
 
   return (
     <main className="app-main">
@@ -57,8 +67,11 @@ export default function StartPage({
               labelHidden
               className="start-form__input"
               value={word}
+              aria-invalid={Boolean(message)}
+              aria-describedby={message ? 'starting-word-error' : undefined}
               onChange={(event) => {
-                setWord(event.target.value)
+                setWord(sanitizeWordInput(event.target.value))
+                setEmptyError(false)
                 onClearError()
               }}
               disabled={isValidating}
@@ -76,9 +89,13 @@ export default function StartPage({
             </Button>
           </div>
 
-          {error && (
-            <p className="start-form__message" role="alert">
-              {error}
+          {message && (
+            <p
+              className="start-form__message"
+              id="starting-word-error"
+              role="alert"
+            >
+              {message}
             </p>
           )}
         </form>

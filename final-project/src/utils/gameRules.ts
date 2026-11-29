@@ -7,6 +7,9 @@ export type LocalWordError =
 export const normalizeWordInput = (word: string): string =>
   word.trim().toLocaleLowerCase('es')
 
+export const sanitizeWordInput = (word: string): string =>
+  word.normalize('NFC').replace(/[^\p{L}]/gu, '')
+
 export const normalizeWordForComparison = (word: string): string =>
   normalizeWordInput(word)
     .replace(/ñ/g, '\uE000')
