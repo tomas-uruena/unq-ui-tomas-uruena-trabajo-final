@@ -60,7 +60,7 @@ export default function GamePage({
   }
 
   return (
-    <main className="app-main">
+    <main className="app-main app-main--game">
       <GamePanel aria-label="Partida en curso">
         <div className="game-panel__stats">
           <GameStat label="PUNTOS" value={game.score} />

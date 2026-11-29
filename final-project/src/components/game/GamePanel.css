@@ -20,3 +20,10 @@
     border-radius: 18px;
   }
 }
+
+@media (max-height: 760px) {
+  .app-main--game .game-panel {
+    gap: 16px;
+    padding-block: 20px;
+  }
+}

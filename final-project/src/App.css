@@ -40,3 +40,10 @@
     padding: 24px 16px;
   }
 }
+
+@media (max-height: 760px) {
+  .app-main--game,
+  .app-main--game-over {
+    padding-block: 16px;
+  }
+}

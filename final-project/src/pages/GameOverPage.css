@@ -215,3 +215,38 @@
     font-size: 10px;
   }
 }
+
+@media (max-height: 760px) {
+  .game-over {
+    gap: 16px;
+  }
+
+  .game-over__header {
+    gap: 6px;
+  }
+
+  .game-over__title {
+    font-size: clamp(30px, 6vh, 42px);
+  }
+
+  .game-over-panel {
+    gap: 14px;
+    padding-block: 16px;
+  }
+
+  .game-over__score .game-stat__value {
+    font-size: clamp(64px, 12vh, 88px);
+  }
+
+  .game-over__summary {
+    padding-block: 12px;
+  }
+
+  .game-over__chain {
+    max-height: clamp(48px, 10vh, 80px);
+  }
+
+  .game-over__action {
+    min-height: 48px;
+  }
+}

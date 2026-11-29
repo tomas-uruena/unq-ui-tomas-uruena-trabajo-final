@@ -150,3 +150,9 @@
     height: 26px;
   }
 }
+
+@media (max-height: 760px) {
+  .app-main--game .word-chain {
+    max-height: clamp(120px, calc(100svh - 440px), 240px);
+  }
+}

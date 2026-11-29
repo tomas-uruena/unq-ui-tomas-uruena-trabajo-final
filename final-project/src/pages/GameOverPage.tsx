@@ -26,7 +26,7 @@ export default function GameOverPage({ game, onPlayAgain }: GameOverPageProps) {
   }
 
   return (
-    <main className="app-main">
+    <main className="app-main app-main--game-over">
       <div className="game-over">
         <header className="game-over__header">
           <h1 className="game-over__title" id="game-over-title">
