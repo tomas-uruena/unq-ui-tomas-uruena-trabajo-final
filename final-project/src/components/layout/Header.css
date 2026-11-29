@@ -67,6 +67,11 @@
   background: #233b76;
 }
 
+.nav-icon-button--trophy.is-active {
+  color: #ffda45;
+  background: #233b76;
+}
+
 .nav-icon-button svg {
   width: 24px;
   height: 24px;

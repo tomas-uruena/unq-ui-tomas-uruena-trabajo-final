@@ -52,15 +52,10 @@
   min-height: 55px;
 }
 
-.start-form__help,
 .start-form__message {
   color: #bccae5;
   font-size: 13px;
   line-height: 1.25;
-}
-
-.start-form__help--mobile {
-  display: none;
 }
 
 .start-form__message {
@@ -99,15 +94,6 @@
     min-height: 54px;
   }
 
-  .start-form__help--desktop {
-    display: none;
-  }
-
-  .start-form__help--mobile {
-    display: block;
-    font-size: 12px;
-    line-height: 1.5;
-  }
 }
 
 @media (max-width: 360px) {

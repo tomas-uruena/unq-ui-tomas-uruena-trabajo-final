@@ -113,11 +113,6 @@ export default function GamePage({
             </Button>
           </div>
 
-          <p className="game-form__help">
-            Empieza con {displayStartingLetter} · Pulsa Intro para enviar · No
-            repitas palabras.
-          </p>
-
           {game.error && (
             <p
               className="game-form__message game-form__message--error"

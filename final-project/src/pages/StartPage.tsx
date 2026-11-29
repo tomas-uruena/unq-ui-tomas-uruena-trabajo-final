@@ -76,13 +76,6 @@ export default function StartPage({
             </Button>
           </div>
 
-          <p className="start-form__help start-form__help--desktop">
-            15 segundos por palabra · El reloj empieza cuando la envías.
-          </p>
-          <p className="start-form__help start-form__help--mobile">
-            15 segundos por palabra. El reloj empieza al enviar la primera.
-          </p>
-
           {error && (
             <p className="start-form__message" role="alert">
               {error}

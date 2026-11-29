@@ -22,6 +22,11 @@ function GameRoutes() {
   const navigate = useNavigate()
   const { game, submitWord, resetGame, clearError } = useGame()
 
+  const startNewGame = () => {
+    resetGame()
+    navigate('/')
+  }
+
   const startGame = async (word: string) => {
     const accepted = await submitWord(word)
     if (accepted) {
@@ -68,7 +73,16 @@ function GameRoutes() {
           )
         }
       />
-      <Route path="/ranking" element={<RankingPage />} />
+      <Route
+        path="/ranking"
+        element={
+          <RankingPage
+            bestScore={game.bestScore}
+            lastGameId={game.lastGameId}
+            onNewGame={startNewGame}
+          />
+        }
+      />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

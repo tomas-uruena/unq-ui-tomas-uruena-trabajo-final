@@ -43,7 +43,6 @@
   min-height: 55px;
 }
 
-.game-form__help,
 .game-form__message {
   color: #bccae5;
   font-size: 13px;
@@ -79,7 +78,4 @@
     min-height: 54px;
   }
 
-  .game-form__help {
-    display: none;
-  }
 }

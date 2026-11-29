@@ -5,7 +5,11 @@ import {
   getLocalWordError,
   normalizeWordInput,
 } from '../utils/gameRules'
-import { getBestScore, saveBestScore } from '../utils/scoreStorage'
+import {
+  getBestScore,
+  getLastGameId,
+  saveGameRecord,
+} from '../utils/scoreStorage'
 import { validateWord } from '../services/wordApi'
 
 const TURN_DURATION_SECONDS = 15
@@ -16,6 +20,7 @@ const createInitialState = (): GameState => ({
   words: [],
   score: 0,
   bestScore: getBestScore(),
+  lastGameId: getLastGameId(),
   remainingSeconds: TURN_DURATION_SECONDS,
   elapsedSeconds: 0,
   error: null,
@@ -54,7 +59,10 @@ export default function useGame() {
       updateGame((current) => {
         const finalWords = words ?? current.words
         const finalScore = score ?? current.score
-        const bestScore = saveBestScore(finalScore)
+        const { bestScore, lastGameId } = saveGameRecord(
+          finalScore,
+          finalWords.length,
+        )
 
         return {
           ...current,
@@ -62,6 +70,7 @@ export default function useGame() {
           words: finalWords,
           score: finalScore,
           bestScore,
+          lastGameId,
           remainingSeconds: 0,
           elapsedSeconds,
           error: null,
