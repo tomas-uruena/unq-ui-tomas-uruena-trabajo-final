@@ -1,6 +1,7 @@
 import axios from 'axios'
 import type { ApiErrorBody } from '../types/game'
 
+const API_REQUEST_TIMEOUT_MS = 8000
 const BASE_URL =
   import.meta.env.VITE_WORD_API_URL || 'https://word-api-hmlg.vercel.app'
 
@@ -16,6 +17,8 @@ export class ApiError extends Error {
 
 const api = axios.create({
   baseURL: BASE_URL,
+  timeout: API_REQUEST_TIMEOUT_MS,
+  timeoutErrorMessage: 'La validación tardó demasiado. Intentá nuevamente.',
   headers: {
     'Content-Type': 'application/json',
   },
