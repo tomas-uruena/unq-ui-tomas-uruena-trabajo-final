@@ -3,7 +3,7 @@ import type { ApiErrorBody } from '../types/game'
 
 const API_REQUEST_TIMEOUT_MS = 8000
 const BASE_URL =
-  import.meta.env.VITE_WORD_API_URL || 'https://word-api-hmlg.vercel.app'
+  import.meta.env.VITE_WORD_API_URL || 'https://word-api-pied.vercel.app/'
 
 export class ApiError extends Error {
   status?: number

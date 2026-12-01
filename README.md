@@ -46,6 +46,10 @@ npm run preview # Previsualiza la versión de producción
 ## Funcionalidades
 
 - Partidas con 15 segundos para cada turno válido.
+- Si la validación de una palabra responde después de que el contador llegue a
+  cero, la palabra se suma únicamente si fue enviada dentro de esos 15 segundos
+  y la API confirma que existe. Esto evita que una demora de red haga perder una
+  palabra ya enviada a tiempo.
 - Puntaje acumulado y visualización de la cadena de palabras.
 - Avisos para palabras inexistentes, repetidas o que no respetan el
   encadenamiento.
